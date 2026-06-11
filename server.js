@@ -1,4 +1,6 @@
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 const fetch = require('node-fetch');
 
 const PORT = process.env.PORT || 3000;
@@ -10,6 +12,16 @@ const USER_AGENTS = [
 
 const server = http.createServer(async (req, res) => {
   try {
+    // Serve landing page for root path
+    if (req.url === '/' || req.url === '') {
+      const indexPath = path.join(__dirname, 'public', 'index.html');
+      if (fs.existsSync(indexPath)) {
+        const html = fs.readFileSync(indexPath, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        return res.end(html);
+      }
+    }
+
     // Extract target URL from path
     const targetUrl = decodeURIComponent(req.url.substring(1));
     
