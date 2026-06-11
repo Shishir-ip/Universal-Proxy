@@ -5,6 +5,7 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.0.0",
     "node-fetch": "^2.6.7"
   }
 }
